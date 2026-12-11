@@ -37,7 +37,7 @@ const path = require('path');
     frames.push({ f, ts: metadata.timestamp });
     try { await client.send('Page.screencastFrameAck', { sessionId }); } catch (e) {}
   });
-  await client.send('Page.startScreencast', { format: 'jpeg', quality: 78, maxWidth: 390, maxHeight: 844, everyNthFrame: 1 });
+  await client.send('Page.startScreencast', { format: 'jpeg', quality: 82, maxWidth: 780, maxHeight: 1688, everyNthFrame: 1 });
 
   const DUR = 24000;
   await page.evaluate((dur) => {

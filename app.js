@@ -86,8 +86,8 @@
       var c = copies[i];
       if (c) {
         var q = local >= 0
-          ? smooth(clamp((0.92 - local) / 0.34, 0, 1))
-          : smooth(clamp((0.42 + local) / 0.30, 0, 1));
+          ? smooth(clamp((0.92 - local) / 0.16, 0, 1))
+          : smooth(clamp((local + 0.08) / 0.16, 0, 1));
         c.style.setProperty('--q', q.toFixed(3));
         var vis = inView && q > 0.02;
         c.style.visibility = vis ? 'visible' : 'hidden';
@@ -96,7 +96,7 @@
     }
 
     if (signboard) {
-      var sb = clamp(1 - t / 0.8, 0, 1);
+      var sb = clamp(1 - t / 0.52, 0, 1);
       signboard.style.opacity = sb.toFixed(3);
       signboard.style.visibility = sb > 0.02 ? 'visible' : 'hidden';
       signboard.style.transform = 'translateY(' + (-t * 20).toFixed(1) + 'px) scale(' + (1 - t * 0.05).toFixed(3) + ')';
@@ -104,7 +104,7 @@
 
     if (hud) {
       hud.classList.toggle('is-live', inView);
-      var idx = clamp(Math.round(t), 0, N - 1);
+      var idx = clamp(Math.round(t - 0.42), 0, N - 1);
       if (idx !== current) {
         current = idx;
         if (hudNum) hudNum.textContent = String(idx + 1).padStart(2, '0');
