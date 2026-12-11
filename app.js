@@ -8,7 +8,7 @@
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+    }, { rootMargin: '0px 0px 6% 0px', threshold: 0.01 });
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add('is-in'); });
@@ -22,68 +22,120 @@
     if (s !== stuckState) { bar.classList.toggle('is-stuck', s); stuckState = s; }
   }
 
-  /* ---------- walk-in driver ---------- */
+  /* ---------- walk-in camera driver ---------- */
+  var walkEl = document.getElementById('walk');
+  var bgEl = document.getElementById('walkBg');
+  var copyEl = document.getElementById('walkCopy');
+  var frames = [].slice.call(document.querySelectorAll('.walk__frame'));
   var stages = [].slice.call(document.querySelectorAll('.stage'));
+  var copies = [].slice.call(document.querySelectorAll('.walk__copy .stage__copy'));
+  var signboard = document.querySelector('.signboard');
   var hud = document.querySelector('.walk__hud');
   var hudNum = document.getElementById('stageNum');
   var hudName = document.getElementById('stageName');
   var hudBar = document.getElementById('walkBar');
-  var walk = document.getElementById('walk');
-  var offsets = [];
-  var vh = window.innerHeight;
+  var N = stages.length;
+  var dirs = stages.map(function (s) { return Number(s.getAttribute('data-dir') || 1); });
+  var FIXED = params.has('shot') ? (params.has('stage') ? Number(params.get('stage')) - 1 : Number(params.get('p') || 0.42) * Math.max(0, N - 1)) : null;
+  var ready = [];
   var current = -1;
   var queued = false;
-  var FIXED = params.has('shot') ? Number(params.get('p') || 0.42) : null;
 
-  if (stages.length) stages[0].classList.add('is-first');
-
-  function measure() {
-    vh = window.innerHeight;
-    offsets = stages.map(function (s) {
-      var r = s.getBoundingClientRect();
-      var top = r.top + window.scrollY;
-      return { top: top, span: Math.max(1, s.offsetHeight - vh) };
-    });
+  function docTop(el) {
+    return el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
   }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function smooth(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  function repaint() { if (!queued) { queued = true; requestAnimationFrame(paint); } }
 
   function paint() {
     queued = false;
-    var y = window.scrollY;
-    var best = 0, bestD = Infinity;
-    for (var i = 0; i < stages.length; i++) {
-      var o = offsets[i];
-      var p = FIXED !== null ? FIXED : (y - o.top) / o.span;
-      if (p < 0) p = 0; else if (p > 1) p = 1;
-      if (Math.abs(y - o.top) < bestD) { bestD = Math.abs(y - o.top); best = i; }
-      if (y > o.top - vh && y < o.top + o.span + vh) {
-        stages[i].style.setProperty('--p', p.toFixed(4));
+    if (!walkEl || !N) return;
+    var vh = window.innerHeight;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var top = docTop(walkEl);
+    var span = Math.max(1, walkEl.offsetHeight - vh);
+    var t = FIXED !== null ? FIXED : clamp((y - top) / span, 0, 1) * (N - 1);
+    var base = Math.min(N - 1, Math.floor(t));
+    var frac = t - base;
+    var inView = y > top - vh * 0.9 && y < top + walkEl.offsetHeight - vh * 0.05;
+    if (bgEl) { bgEl.style.opacity = inView ? '1' : '0'; bgEl.classList.toggle('is-off', !inView); }
+    if (copyEl) { copyEl.style.opacity = inView ? '1' : '0'; copyEl.classList.toggle('is-off', !inView); }
+
+    for (var i = 0; i < N; i++) {
+      var f = frames[i];
+      var local = t - i;
+
+      if (f) {
+        var op;
+        if (i < base) op = 0;
+        else if (i === base) op = 1;
+        else if (i === base + 1) op = ready[i] ? smooth(frac) : 0;
+        else op = 0;
+        var on = op > 0.002;
+        if (f.classList.contains('is-on') !== on) f.classList.toggle('is-on', on);
+        f.style.opacity = on ? op.toFixed(3) : '0';
+        if (on && !reduce) {
+          var px = -local * dirs[i] * 8.5;
+          var py = -local * 2.2;
+          var sc = 1.055 - local * 0.05;
+          f.style.transform = 'translate3d(' + px.toFixed(2) + '%,' + py.toFixed(2) + '%,0) scale(' + sc.toFixed(3) + ')';
+        }
+      }
+
+      var c = copies[i];
+      if (c) {
+        var q = local >= 0
+          ? smooth(clamp((0.92 - local) / 0.34, 0, 1))
+          : smooth(clamp((0.42 + local) / 0.30, 0, 1));
+        c.style.setProperty('--q', q.toFixed(3));
+        var vis = inView && q > 0.02;
+        c.style.visibility = vis ? 'visible' : 'hidden';
+        c.classList.toggle('is-live', inView && q > 0.55);
       }
     }
+
+    if (signboard) {
+      var sb = clamp(1 - t / 0.8, 0, 1);
+      signboard.style.opacity = sb.toFixed(3);
+      signboard.style.visibility = sb > 0.02 ? 'visible' : 'hidden';
+      signboard.style.transform = 'translateY(' + (-t * 20).toFixed(1) + 'px) scale(' + (1 - t * 0.05).toFixed(3) + ')';
+    }
+
     if (hud) {
-      var inWalk = y > offsets[0].top - vh * 0.5 && y < offsets[offsets.length - 1].top + offsets[offsets.length - 1].span;
-      hud.classList.toggle('is-live', inWalk);
-      if (best !== current) {
-        current = best;
-        hudNum.textContent = String(best + 1).padStart(2, '0');
-        hudName.textContent = stages[best].getAttribute('data-label') || '';
+      hud.classList.toggle('is-live', inView);
+      var idx = clamp(Math.round(t), 0, N - 1);
+      if (idx !== current) {
+        current = idx;
+        if (hudNum) hudNum.textContent = String(idx + 1).padStart(2, '0');
+        if (hudName) hudName.textContent = stages[idx].getAttribute('data-label') || '';
       }
-      var last = offsets[offsets.length - 1];
-      var overall = Math.min(1, Math.max(0, (y - offsets[0].top) / (last.top + last.span - offsets[0].top)));
-      hudBar.style.width = (overall * 100).toFixed(1) + '%';
+      if (hudBar) hudBar.style.width = (clamp(t / Math.max(1, N - 1), 0, 1) * 100).toFixed(1) + '%';
     }
   }
 
-  function onScroll() {
-    syncBar();
-    if (reduce) return;
-    if (!queued) { queued = true; requestAnimationFrame(paint); }
+  function measure() { repaint(); }
+
+  /* make sure every stage image is fetched and decoded before it can be reached */
+  function warmFrames() {
+    frames.forEach(function (f, i) {
+      var done = function () {
+        ready[i] = !!(f.naturalWidth > 0);
+        if (f.decode) { f.decode().catch(function () {}); }
+        repaint();
+      };
+      if (f.complete && f.naturalWidth > 0) { ready[i] = true; if (f.decode) f.decode().catch(function () {}); }
+      else { f.addEventListener('load', done); f.addEventListener('error', done); }
+      try { f.loading = 'eager'; } catch (e) {}
+    });
   }
 
-  if (stages.length && !reduce) {
-    measure();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function () { measure(); paint(); });
-    window.addEventListener('orientationchange', function () { setTimeout(function () { measure(); paint(); }, 250); });
+  if (stages.length) {
+    warmFrames();
+    window.addEventListener('scroll', function () { syncBar(); repaint(); }, { passive: true });
+    window.addEventListener('resize', repaint);
+    window.addEventListener('orientationchange', function () { setTimeout(repaint, 200); });
+    window.addEventListener('load', function () { warmFrames(); repaint(); });
     paint();
   }
 

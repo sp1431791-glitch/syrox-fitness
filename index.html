@@ -14,6 +14,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/ext.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/door.jpg">
+<link rel="preload" as="image" href="assets/aisle.jpg">
+<link rel="preload" as="image" href="assets/machines.jpg">
+<link rel="preload" as="image" href="assets/cardio.jpg">
+<link rel="preload" as="image" href="assets/functional.jpg">
+<link rel="preload" as="image" href="assets/desk.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -47,140 +54,77 @@
 <!-- ================= WALK-IN ================= -->
 <section class="walk" id="walk">
 
-  <!-- 01 street -->
-  <article class="stage" data-stage="01" data-label="The street">
-    <div class="stage__pin">
-      <div class="stage__scene">
-        <div class="layer layer--far"><img src="assets/ext.jpg" alt="Street view approaching SYROX Fitness at night"></div>
-        <div class="layer layer--near" aria-hidden="true"><img src="assets/ext.jpg" alt=""></div>
-        <div class="stage__bloom" aria-hidden="true"></div>
-        <div class="signboard" aria-hidden="true">
-          <span class="signboard__name">SYROX</span>
-          <span class="signboard__sub">FITNESS</span>
-          <span class="signboard__open">Admission open</span>
-        </div>
-        <div class="stage__copy">
-          <p class="eyebrow">Gomti Nagar &middot; Lucknow</p>
-          <h1 class="stage__title">Walk<br>inside.</h1>
-          <p class="stage__lead">Scroll and you come in through the door. One continuous look at the floor, the machines, the coaching and the membership desk.</p>
-          <p class="stage__hint"><span class="hint-dot"></span> Scroll to enter</p>
-        </div>
-      </div>
+  <div class="walk__bg" id="walkBg" aria-hidden="true">
+    <img class="walk__frame" data-i="0" src="assets/ext.jpg" alt="" loading="eager" decoding="async" fetchpriority="high">
+    <img class="walk__frame" data-i="1" src="assets/door.jpg" alt="" loading="eager" decoding="async">
+    <img class="walk__frame" data-i="2" src="assets/aisle.jpg" alt="" loading="eager" decoding="async">
+    <img class="walk__frame" data-i="3" src="assets/machines.jpg" alt="" loading="eager" decoding="async">
+    <img class="walk__frame" data-i="4" src="assets/cardio.jpg" alt="" loading="eager" decoding="async">
+    <img class="walk__frame" data-i="5" src="assets/functional.jpg" alt="" loading="eager" decoding="async">
+    <img class="walk__frame" data-i="6" src="assets/desk.jpg" alt="" loading="eager" decoding="async">
+    <div class="walk__shade"></div>
+    <div class="walk__glow"></div>
+    <div class="signboard">
+      <span class="signboard__name">SYROX</span>
+      <span class="signboard__sub">FITNESS</span>
+      <span class="signboard__open">Admission open</span>
     </div>
-  </article>
+  </div>
 
-  <!-- 02 door -->
-  <article class="stage" data-stage="02" data-label="The door">
-    <div class="stage__pin">
-      <div class="stage__scene">
-        <div class="layer layer--far"><img src="assets/door.jpg" alt="Glass entrance of SYROX Fitness"></div>
-        <div class="layer layer--near" aria-hidden="true"><img src="assets/door.jpg" alt=""></div>
-        <div class="doorframe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="stage__bloom" aria-hidden="true"></div>
-        <div class="stage__copy stage__copy--low">
-          <p class="eyebrow">02 &middot; Entrance</p>
-          <h2 class="stage__title stage__title--sm">Glass, steel,<br>warm light.</h2>
-          <p class="stage__lead">The door opens on to the floor. Everything inside is built in SYROX's own dark-and-chrome language.</p>
-        </div>
-      </div>
+  <div class="walk__copy" id="walkCopy">
+    <div class="stage__copy" data-i="0">
+        <p class="eyebrow">Gomti Nagar &middot; Lucknow</p>
+        <h1 class="stage__title">Walk<br>inside.</h1>
+        <p class="stage__lead">Scroll and the camera moves with you: in through the door, down the floor, past the machines and the cardio, to the membership desk.</p>
+        <p class="stage__hint"><span class="hint-dot"></span> Scroll to enter</p>
     </div>
-  </article>
+    <div class="stage__copy stage__copy--low" data-i="1">
+        <p class="eyebrow">02 &middot; Entrance</p>
+        <h2 class="stage__title stage__title--sm">Glass, steel,<br>warm light.</h2>
+        <p class="stage__lead">The door opens on to the floor. Everything inside is built in SYROX's own dark-and-chrome language.</p>
+    </div>
+    <div class="stage__copy" data-i="2">
+        <p class="eyebrow">03 &middot; Ground floor</p>
+        <h2 class="stage__title stage__title--sm">Strength<br>floor</h2>
+        <p class="stage__lead">Dumbbell racks, benches and racks for pressing, pulling and squatting.</p>
+        <ul class="chips"><li>Squat</li><li>Bench press</li><li>Deadlift</li><li>Barbell rows</li></ul>
+    </div>
+    <div class="stage__copy" data-i="3">
+        <p class="eyebrow">04 &middot; Machine floor</p>
+        <h2 class="stage__title stage__title--sm">Machines<br>&amp; cables</h2>
+        <p class="stage__lead">Plate-loaded and pin machines for controlled reps, isolation and safe progression.</p>
+        <ul class="chips"><li>Leg press</li><li>Lat pulldown</li><li>Chest press</li><li>Cable work</li></ul>
+    </div>
+    <div class="stage__copy" data-i="4">
+        <p class="eyebrow">05 &middot; Cardio zone</p>
+        <h2 class="stage__title stage__title--sm">Cardio<br>zone</h2>
+        <p class="stage__lead">Treadmills and cross-trainers for warm-ups, endurance and fat loss work.</p>
+        <ul class="chips"><li>Treadmill</li><li>Cross-trainer</li><li>Cycle</li><li>Incline walk</li></ul>
+    </div>
+    <div class="stage__copy" data-i="5">
+        <p class="eyebrow">06 &middot; Functional turf</p>
+        <h2 class="stage__title stage__title--sm">Functional<br>turf</h2>
+        <p class="stage__lead">Kettlebells, ropes and open floor for conditioning and group sessions.</p>
+        <ul class="chips"><li>Kettlebell swings</li><li>Rope slams</li><li>Sled push</li><li>Core work</li></ul>
+    </div>
+    <div class="stage__copy" data-i="6">
+        <p class="eyebrow">07 &middot; Membership desk</p>
+        <h2 class="stage__title stage__title--sm">Plans on<br>request</h2>
+        <p class="stage__lead">Membership options are shared directly, so you get the plan and the joining offer that is running now.</p>
+        <div class="stage__actions">
+          <a class="btn btn--chrome" href="https://wa.me/919621080099?text=Hi%20SYROX%20Fitness%2C%20please%20share%20the%20current%20membership%20plans%20and%20offers." target="_blank" rel="noopener">Get plans</a>
+          <a class="btn btn--ghost" href="tel:+919621080099">Call</a>
+        </div>
+    </div>
+  </div>
 
-  <!-- 03 strength -->
-  <article class="stage" data-stage="03" data-label="Strength floor">
-    <div class="stage__pin">
-      <div class="stage__scene">
-        <div class="layer layer--far"><img src="assets/aisle.jpg" alt="Strength floor aisle with dumbbell racks at SYROX Fitness"></div>
-        <div class="layer layer--near" aria-hidden="true"><img src="assets/aisle.jpg" alt=""></div>
-        <div class="stage__bloom" aria-hidden="true"></div>
-        <div class="stage__copy">
-          <p class="eyebrow">03 &middot; Ground floor</p>
-          <h2 class="stage__title stage__title--sm">Strength<br>floor</h2>
-          <p class="stage__lead">Dumbbell racks, benches and racks for pressing, pulling and squatting.</p>
-          <ul class="chips">
-            <li>Squat</li><li>Bench press</li><li>Deadlift</li><li>Barbell rows</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 04 machines -->
-  <article class="stage" data-stage="04" data-label="Machine floor">
-    <div class="stage__pin">
-      <div class="stage__scene">
-        <div class="layer layer--far"><img src="assets/machines.jpg" alt="Machine floor with plate-loaded equipment"></div>
-        <div class="layer layer--near" aria-hidden="true"><img src="assets/machines.jpg" alt=""></div>
-        <div class="stage__bloom" aria-hidden="true"></div>
-        <div class="stage__copy">
-          <p class="eyebrow">04 &middot; Machine floor</p>
-          <h2 class="stage__title stage__title--sm">Machines<br>&amp; cables</h2>
-          <p class="stage__lead">Plate-loaded and pin machines for controlled reps, isolation and safe progression.</p>
-          <ul class="chips">
-            <li>Leg press</li><li>Lat pulldown</li><li>Chest press</li><li>Cable work</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 05 cardio -->
-  <article class="stage" data-stage="05" data-label="Cardio">
-    <div class="stage__pin">
-      <div class="stage__scene">
-        <div class="layer layer--far"><img src="assets/cardio.jpg" alt="Cardio zone with treadmills"></div>
-        <div class="layer layer--near" aria-hidden="true"><img src="assets/cardio.jpg" alt=""></div>
-        <div class="stage__bloom" aria-hidden="true"></div>
-        <div class="stage__copy">
-          <p class="eyebrow">05 &middot; Cardio zone</p>
-          <h2 class="stage__title stage__title--sm">Cardio<br>zone</h2>
-          <p class="stage__lead">Treadmills and cross-trainers for warm-ups, endurance and fat loss work.</p>
-          <ul class="chips">
-            <li>Treadmill</li><li>Cross-trainer</li><li>Cycle</li><li>Incline walk</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 06 functional -->
-  <article class="stage" data-stage="06" data-label="Functional">
-    <div class="stage__pin">
-      <div class="stage__scene">
-        <div class="layer layer--far"><img src="assets/functional.jpg" alt="Functional turf with kettlebells and battle ropes"></div>
-        <div class="layer layer--near" aria-hidden="true"><img src="assets/functional.jpg" alt=""></div>
-        <div class="stage__bloom" aria-hidden="true"></div>
-        <div class="stage__copy">
-          <p class="eyebrow">06 &middot; Functional turf</p>
-          <h2 class="stage__title stage__title--sm">Functional<br>turf</h2>
-          <p class="stage__lead">Kettlebells, ropes and open floor for conditioning and group sessions.</p>
-          <ul class="chips">
-            <li>Kettlebell swings</li><li>Rope slams</li><li>Sled push</li><li>Core work</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 07 desk -->
-  <article class="stage" data-stage="07" data-label="Membership desk">
-    <div class="stage__pin">
-      <div class="stage__scene">
-        <div class="layer layer--far"><img src="assets/desk.jpg" alt="Membership desk at SYROX Fitness"></div>
-        <div class="layer layer--near" aria-hidden="true"><img src="assets/desk.jpg" alt=""></div>
-        <div class="stage__bloom" aria-hidden="true"></div>
-        <div class="stage__copy">
-          <p class="eyebrow">07 &middot; Membership desk</p>
-          <h2 class="stage__title stage__title--sm">Plans on<br>request</h2>
-          <p class="stage__lead">Membership options are shared directly, so you get the plan and the joining offer that is running now.</p>
-          <div class="stage__actions">
-            <a class="btn btn--chrome" href="https://wa.me/919621080099?text=Hi%20SYROX%20Fitness%2C%20please%20share%20the%20current%20membership%20plans%20and%20offers." target="_blank" rel="noopener">Get plans</a>
-            <a class="btn btn--ghost" href="tel:+919621080099">Call</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </article>
+  <article class="stage" data-stage="01" data-label="The street" data-dir="1" aria-hidden="true"></article>
+  <article class="stage" data-stage="02" data-label="The door" data-dir="-1" aria-hidden="true"></article>
+  <article class="stage" data-stage="03" data-label="Strength floor" data-dir="1" aria-hidden="true"></article>
+  <article class="stage" data-stage="04" data-label="Machine floor" data-dir="-1" aria-hidden="true"></article>
+  <article class="stage" data-stage="05" data-label="Cardio" data-dir="1" aria-hidden="true"></article>
+  <article class="stage" data-stage="06" data-label="Functional" data-dir="-1" aria-hidden="true"></article>
+  <article class="stage" data-stage="07" data-label="Membership desk" data-dir="1" aria-hidden="true"></article>
 
   <div class="walk__hud" aria-hidden="true">
     <span class="walk__count"><b id="stageNum">01</b> / 07</span>
@@ -376,7 +320,7 @@
       <h2 class="h2 reveal">Dark floor,<br><em>hard light.</em></h2>
     </header>
     <div class="gal">
-      <figure class="gal__item gal__item--tall reveal"><img src="assets/aisle.jpg" alt="Strength aisle" loading="lazy"></figure>
+      <figure class="gal__item reveal"><img src="assets/aisle.jpg" alt="Strength aisle" loading="lazy"></figure>
       <figure class="gal__item reveal"><img src="assets/strength.jpg" alt="Dumbbell rack" loading="lazy"></figure>
       <figure class="gal__item reveal"><img src="assets/functional.jpg" alt="Functional zone" loading="lazy"></figure>
       <figure class="gal__item reveal"><img src="assets/cardio.jpg" alt="Cardio machines" loading="lazy"></figure>
